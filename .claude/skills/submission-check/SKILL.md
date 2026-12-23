@@ -42,8 +42,8 @@ resubmit 10:00; resubmitting is unlimited until the deadline).
     English subtitles); Final Project link; Project Details; Use of AI (each AI tool and what it was used for); NASA
     Data (at least one); References (every external source: libraries, images, music, articles, AI tools). Text not in
     the repository is MANUAL.
-13. Links: every link opens for anyone with the link. Check each with Playwright (isolated, not signed in); a link
-    that needs sign-in is FAIL.
+13. Links: every link opens for anyone with the link. Check each with Playwright, signed in
+    to nothing (the browser profile is kept between runs, so check that first); a link that needs sign-in is FAIL.
 14. Judging criteria (Impact; Creativity; Validity: scientific basis and real-world use; Relevance: answers the
     chosen challenge, NASA data is a core part; Presentation: clear, has a demo, tells a story): for each, the
     evidence present and the biggest gap. No numeric scores.
