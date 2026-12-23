@@ -140,6 +140,10 @@ time. No internal labels without saying what they mean. Use the `ste` skill for 
   Chrome DevTools (slow-network emulation such as Slow 3G, Lighthouse and performance checks), Context7 (current docs
   for the exact pinned library versions; use it before writing code against a library API, for example React 19 or
   react-router 7), Railway (deploy, environment, logs; each person signs in once).
+- Browser profile: both browser connectors keep one profile between runs (Playwright in `.playwright-mcp/profile`,
+  Chrome DevTools in its own default folder). Do not add `--isolated` back, and do not start a browser on a laptop with a
+  new profile: on Windows each such start can cost a failed logon, and enough of them lock the account. This includes
+  `npx playwright test` (read its result from CI) and the `scripts/` of the `unslop` skill.
 - Playwright screenshots: save them without a file name (they go to `.playwright-mcp/`, ignored by git), or delete them before a
   commit.
 - Safety hook (`.claude/settings.json`, `.claude/hooks/guard.mjs`): blocks pushing to `main`, local merges into

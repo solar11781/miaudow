@@ -6,7 +6,8 @@
         "-y",
         "@playwright/mcp@0.0.85",
         "--headless",
-        "--isolated",
+        "--user-data-dir",
+        ".playwright-mcp/profile",
         "--viewport-size",
         "360x740",
         "--output-dir",
@@ -15,7 +16,7 @@
     },
     "chrome-devtools": {
       "command": "npx",
-      "args": ["-y", "chrome-devtools-mcp@1.13.0", "--headless", "--isolated"]
+      "args": ["-y", "chrome-devtools-mcp@1.13.0", "--headless"]
     },
     "context7": {
       "type": "http",
