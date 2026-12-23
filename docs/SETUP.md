@@ -15,7 +15,7 @@ and the farmland weights (`data/processed/cell_weights.csv`) are committed, so t
 | Python | 3.12 or newer (CI and the Docker image use 3.13) | the backend, the tests and the data pipeline |
 | Node.js | 22 (with npm) | the frontend |
 | Docker | any recent version | optional: the one-command run (section 3), the sign-in tests and a local database |
-| Microsoft Edge | any recent version | optional: the browser tests on your own computer (section 6.3) |
+| Microsoft Edge | any recent version | optional: the browser tests on macOS or Linux (section 6.3) |
 | Bash | Git Bash on Windows, the normal shell on macOS and Linux | optional: the data pipeline (section 7) |
 
 ## 2. Get the code
@@ -196,18 +196,24 @@ npm run build
 
 ### 6.3 Browser tests
 
-The browser tests (Playwright, at phone size 360 x 740 and at desktop size) build the frontend and start the backend
-on port 8000 by themselves, so port 8000 must be free.
+The browser tests (Playwright, at phone size 360 x 740 and at desktop size) run in CI on every pull request that changes
+the frontend. Read their result there, in the job `frontend`.
+
+**Do not run them on Windows.** Each run starts browsers with new profiles. On Windows each such start can cost a failed
+logon, and enough failed logons lock the Windows account.
+
+On macOS or Linux you can also run them yourself. They build the frontend and start the backend on port 8000 by
+themselves, so port 8000 must be free.
 
 ```bash
 cd frontend
 npx playwright test
 ```
 
-- On your own computer the tests use Microsoft Edge. Without Edge, install Playwright's Chromium with
-  `npx playwright install chromium` and run the tests with `CI=1 npx playwright test`.
+- The tests use Microsoft Edge. Without Edge, install Playwright's Chromium with `npx playwright install chromium` and
+  run the tests with `CI=1 npx playwright test`.
 - The tests start the backend with `python`. If that is not the Python with the project's packages, set `PYTHON`,
-  for example `PYTHON=.venv/Scripts/python.exe` on Windows or `PYTHON=../.venv/bin/python` on macOS and Linux.
+  for example `PYTHON=../.venv/bin/python`.
 - The offline demo build has its own tests: `npx playwright test -c playwright.snapshot.config.ts`.
 
 ## 7. Rebuild the data (optional)
@@ -269,5 +275,5 @@ Opening `index.html` directly from the file system does not work, because browse
 | The page loads but shows no data | The backend is not running, or `MIAUDOW_API` points to the wrong address. Check http://127.0.0.1:8000/api/health. |
 | The 3D globe stays empty in development | Run `npm run cesium` in `frontend/` to copy the Cesium files again. |
 | Vietnamese names print as broken characters in a Windows console | Set `PYTHONUTF8=1` (the reproduce script does this for its own run). |
-| The browser tests cannot find a browser | Install Edge, or run `npx playwright install chromium` and use `CI=1`. |
+| The browser tests cannot find a browser | On macOS or Linux, install Edge, or run `npx playwright install chromium` and use `CI=1`. On Windows, read their result in CI (section 6.3). |
 | Sign-in does not appear | Both `GOOGLE_CLIENT_ID` and `DATABASE_URL` must be set and the database must answer when the server starts. |

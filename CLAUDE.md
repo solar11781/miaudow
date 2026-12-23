@@ -135,7 +135,7 @@ time. No internal labels without saying what they mean. Use the `ste` skill for 
   10:00 Sunday) with `git fetch origin && git push origin origin/main:production`, and it is frozen from 11:00 Sunday.
 - CI (`.github/workflows/ci.yml`, pull requests only): hook tests, secret scan, Python lint, format, tests and
   dependency audit, frontend allow-list, lint, format, type check, tests, build, audit and browser tests. Run the same
-  checks locally before pushing (listed in the `task` skill).
+  checks locally before pushing, except the browser tests (listed in the `task` skill).
 - Connectors in `.mcp.json` (approve each once on first start): Playwright (headless browser at 360 x 740),
   Chrome DevTools (slow-network emulation such as Slow 3G, Lighthouse and performance checks), Context7 (current docs
   for the exact pinned library versions; use it before writing code against a library API, for example React 19 or

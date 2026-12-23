@@ -8,5 +8,7 @@ npm ci
 npm run dev            # http://localhost:5173, proxies /api to http://127.0.0.1:8000 (MIAUDOW_API to change)
 npm run build          # type check + production bundle in dist/
 npx vitest run         # unit tests
-npx playwright test e2e/journey.spec.ts   # browser journeys and WCAG 2.2 AA (uses the installed Microsoft Edge)
 ```
+
+The browser journeys and the WCAG 2.2 AA checks in `e2e/` run in CI. Do not run them on Windows: section 6.3 of
+`docs/SETUP.md` says why, and how to run them on macOS or Linux.
