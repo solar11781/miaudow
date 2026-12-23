@@ -42,8 +42,9 @@ Structure based on Matt Pocock's `implement` skill (mattpocock/skills, MIT), cha
 ## 3. Tests first (the same checks CI runs, locally, before every push)
 
 Local checks: Python `ruff check .`, `ruff format --check .`, `pytest -q`; frontend (in `frontend/`) `npx eslint .`,
-`npx prettier --check .`, `npx tsc --noEmit -p .`, `npx vitest run`, `npx vite build`, and `npx playwright test` for
-screens. Run the ones for the code you touched.
+`npx prettier --check .`, `npx tsc --noEmit -p .`, `npx vitest run`, `npx vite build`. Run the ones for the code you
+touched. Never run the browser tests (`npx playwright test`) on a laptop: they run in CI, and their result is on the
+pull request (see "Browser profile" in `CLAUDE.md`).
 
 
 - Write the test or tests from the quoted spec lines. Expected values come from the spec, real data or an external
