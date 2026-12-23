@@ -143,7 +143,7 @@ time. No internal labels without saying what they mean. Use the `ste` skill for 
 - Browser profile: both browser connectors keep one profile between runs (Playwright in `.playwright-mcp/profile`,
   Chrome DevTools in its own default folder). Do not add `--isolated` back, and do not start a browser on a laptop with a
   new profile: on Windows each such start can cost a failed logon, and enough of them lock the account. This includes
-  `npx playwright test` (read its result from CI) and the `scripts/` of the `unslop` skill.
+  `npx playwright test` (read its result from CI).
 - Playwright screenshots: save them without a file name (they go to `.playwright-mcp/`, ignored by git), or delete them before a
   commit.
 - Safety hook (`.claude/settings.json`, `.claude/hooks/guard.mjs`): blocks pushing to `main`, local merges into
@@ -166,6 +166,6 @@ time. No internal labels without saying what they mean. Use the `ste` skill for 
 - Other skills in `.claude/skills/`: `ste` (clear explanations), `cognitive-walkthrough` (task walkthrough as a
   first-time user), `spec-review` (two-axis review of a diff), `unslop` (anti-"AI look" audit of the finished screens,
   audit and polish mode only; the UI spec wins: no font, colour or layout change outside it, no generated image, no
-  new icon package, no motion outside the UI spec's H1 conditions (team decision 2026-11-14), no story video). Each
-  third-party folder holds its licence; `spec-review/NOTICE.md` and `.claude/hooks/GUARD-NOTICE.md` list the changes
+  new icon package, no motion outside the UI spec's H1 conditions (team decision 2026-11-14)). Each third-party folder
+  holds its licence; `spec-review/NOTICE.md`, `unslop/SOURCE.md` and `.claude/hooks/GUARD-NOTICE.md` list the changes
   made.
