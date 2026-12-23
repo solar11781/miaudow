@@ -253,13 +253,13 @@ The licences of the frontend bundle are also written at build time to `THIRD-PAR
 
 | Package                                                                       | Version                                     | Licence    |
 | ----------------------------------------------------------------------------- | ------------------------------------------- | ---------- |
-| vite / @vitejs/plugin-react                                                   | 8.3.5 / 6.1.2                               | MIT        |
+| vite / @vitejs/plugin-react                                                   | 8.3.8 / 6.1.2                               | MIT        |
 | typescript                                                                    | 5.9.3                                       | Apache-2.0 |
 | vitest / jsdom                                                                | 5.0.5 / 30.1.3                              | MIT        |
 | @playwright/test                                                              | 1.64.1                                      | Apache-2.0 |
 | @axe-core/playwright                                                          | 4.14.0                                      | MPL-2.0    |
 | @testing-library/dom / react / user-event                                     | 10.4.2 / 16.3.3 / 14.6.8                    | MIT        |
-| eslint / @eslint/js / typescript-eslint / eslint-plugin-react-hooks / globals | 10.14.0 / 10.0.1 / 8.72.1 / 7.1.1 / 17.13.0 | MIT        |
+| eslint / @eslint/js / typescript-eslint / eslint-plugin-react-hooks / globals | 10.15.0 / 10.0.1 / 8.73.0 / 7.1.1 / 17.13.0 | MIT        |
 | prettier                                                                      | 3.9.10                                      | MIT        |
 | rollup-plugin-license                                                         | 3.7.2                                       | MIT        |
 | @types/node / @types/react / @types/react-dom / @types/three                  | 26.6.6 / 19.3.0 / 19.3.0 / 0.186.0          | MIT        |
